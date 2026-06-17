@@ -28,9 +28,10 @@ const AdsterraBanner = ({ isMobile }: { isMobile: boolean }) => {
   return <div ref={adRef} className="flex justify-center" style={{ minHeight: isMobile ? 50 : 90 }} />;
 };
 
-// Ad Block: shows both video and banner ads stacked like typical ad placements
-const AdBlock = () => {
+// Rotating Ad: alternates between video and Adsterra banner
+const VideoAd = () => {
   const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' ? window.innerWidth < 768 : false);
+  const [showVideo, setShowVideo] = useState(true);
 
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 768);
@@ -38,10 +39,14 @@ const AdBlock = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  useEffect(() => {
+    const interval = setInterval(() => setShowVideo((v) => !v), 10000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
-    <div className="flex flex-col items-center gap-3">
-      {/* Video Ad */}
-      <div className="w-full flex justify-center overflow-hidden rounded-lg border border-border/40">
+    <div className="flex justify-center">
+      {showVideo ? (
         <video
           key="video-ad"
           src="/__l5e/assets-v1/174b51b7-a131-4cdc-b45a-6a896f6dba78/shop_now_ad.mp4"
@@ -49,13 +54,12 @@ const AdBlock = () => {
           muted
           loop
           playsInline
-          className={`w-full ${isMobile ? 'max-w-[320px]' : 'max-w-[728px]'}`}
+          className={`w-full rounded-lg ${isMobile ? 'max-w-[320px]' : 'max-w-[728px]'}`}
           style={{ aspectRatio: '1920/274' }}
         />
-      </div>
-
-      {/* Adsterra Banner Ad */}
-      <AdsterraBanner isMobile={isMobile} />
+      ) : (
+        <AdsterraBanner key="adsterra-ad" isMobile={isMobile} />
+      )}
     </div>
   );
 };
@@ -450,9 +454,9 @@ const Index = () => {
                 )}
               </button>
               
-              {/* Ads - Mobile */}
+              {/* Video Ad - Mobile */}
               <div className="mt-3">
-                <AdBlock />
+                <VideoAd />
               </div>
             </div>
           </div>
@@ -478,9 +482,9 @@ const Index = () => {
                 )}
               </button>
               
-              {/* Ads - Desktop */}
+              {/* Video Ad - Desktop */}
               <div className="mt-3">
-                <AdBlock />
+                <VideoAd />
               </div>
             </div>
             
