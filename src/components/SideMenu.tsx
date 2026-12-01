@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Menu, ChevronDown, ChevronRight } from "lucide-react";
+import { Menu, ChevronDown, ChevronRight, Smile } from "lucide-react";
 import { Link } from "react-router-dom";
 import {
   Sheet,
@@ -158,6 +158,17 @@ const SideMenu = () => {
               >
                 <QrCodeIcon />
                 <span className="text-sm hindi-text">QR Code Generator</span>
+              </Link>
+
+              <Link
+                to="/emoji-text"
+                onClick={handleLinkClick}
+                className="flex items-center gap-3 p-3 rounded-lg hover:bg-accent/50 transition-colors group"
+              >
+                <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 text-primary">
+                  <Smile className="h-4 w-4" />
+                </div>
+                <span className="text-sm hindi-text">Emoji Text Converter</span>
               </Link>
 
               <Link

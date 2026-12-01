@@ -12,6 +12,7 @@ import QrCodeGenerator from "./pages/QrCodeGenerator";
 import AgeCalculator from "./pages/AgeCalculator";
 import CaptionGenerator from "./pages/CaptionGenerator";
 import SipCalculator from "./pages/SipCalculator";
+import EmojiTextTool from "./pages/EmojiTextTool";
 import PageLayout from "./components/PageLayout";
 
 const queryClient = new QueryClient();
@@ -31,6 +32,7 @@ const App = () => (
           <Route path="/age-calculator" element={<PageLayout><AgeCalculator /></PageLayout>} />
           <Route path="/caption-generator" element={<PageLayout><CaptionGenerator /></PageLayout>} />
           <Route path="/sip-calculator" element={<PageLayout><SipCalculator /></PageLayout>} />
+          <Route path="/emoji-text" element={<PageLayout><EmojiTextTool /></PageLayout>} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
