@@ -61,7 +61,8 @@ export function decodeEmojiText(encoded: string): string {
     throw new Error("इमोजी कोड अधूरा है। पूरा कोड फिर से कॉपी करें।");
   }
 
-  const values = new Map<string, number>(palette.symbols.map((symbol, index) => [symbol, index]));
+  const values = new Map<string, number>();
+  palette.symbols.forEach((symbol, index) => values.set(symbol, index));
   const bytes: number[] = [];
 
   for (let index = 0; index < encodedValues.length; index += 2) {
